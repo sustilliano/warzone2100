@@ -11,3 +11,7 @@ Build following upstream compilation documentation. The environment switch WZ_RG
 The independent review closed six of nine goals within tested scope. Measurement of the combined lighter terrain plus this layer renderer, broader release qualification, and cosmetic deterioration remained held in 02.3. The archived development candidate's standalone layer timing was +4.07% and +3.00% median overhead on the software renderer; the two completed site crops and captured game-state sequences match their controls. See [review summary](goal-review.json) and [recorded comparison metrics](results.json).
 
 The public branch contains the reviewed native construction changes and sanitized review summary; full experimental terrain tools, private source bundles, user data and local log paths are not part of this public commit. The published result is a scoped development checkpoint, not a production release.
+
+### Independent measure review (2026-12-24)
+
+The economy terrain and native construction layers together passed the 15% median frame-time gate in four matched Linux software-renderer comparisons (pooled +9.031%). See [measure-review.json](measure-review.json). Full relief remains outside the prior budget; Mac/GPU review and broader generalization remain open. No source or version change.

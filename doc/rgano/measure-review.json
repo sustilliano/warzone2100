@@ -1,0 +1,66 @@
+{
+  "review_date": "2026-12-24",
+  "reviewer": "Veyr (independent operator review delegated by sustilliano)",
+  "version": "02.3",
+  "scope": "Existing economy terrain + native construction layers on Linux Mesa llvmpipe, two ordinary models, no runtime changes. Not a hardware or platform qualification.",
+  "decision": "CLOSED: measure, bounded configuration only",
+  "hold": [
+    "review (Mac/GPU and broader asset coverage)",
+    "deterioration (not implemented)"
+  ],
+  "aggregate": {
+    "combined": {
+      "count": 480,
+      "meanMs": 111.0133,
+      "medianMs": 102.9691,
+      "p95Ms": 158.2815
+    },
+    "medianChangePercent": 9.031,
+    "stock": {
+      "count": 480,
+      "meanMs": 101.7707,
+      "medianMs": 94.4401,
+      "p95Ms": 152.8936
+    },
+    "within15Percent": true
+  },
+  "pair_overhead_percent": {
+    "G1": 9.426,
+    "G2": 11.223,
+    "L1": 4.2,
+    "L2": 9.029
+  },
+  "raw_identical_sensitivity": {
+    "combined": {
+      "count": 360,
+      "meanMs": 109.2465,
+      "medianMs": 102.7453,
+      "p95Ms": 148.0542
+    },
+    "medianChangePercent": 10.689,
+    "stock": {
+      "count": 360,
+      "meanMs": 98.2707,
+      "medianMs": 92.8231,
+      "p95Ms": 130.4431
+    },
+    "within15Percent": true
+  },
+  "state_comparison": "Three byte-identical pairs; L1 shifted 100ms before site rendering, both completed in 49.9 game seconds with same final game power.",
+  "limits": "Full relief optional, prior combined 21.71% not accepted. Cold CPU-side cache is not GPU completion. No approval for all assets or simulation changes.",
+  "checks": {
+    "timing_results_reproduced": "96fe9c7cd2c3b1676e3e1df4789741543ebd1bf764a83a303383e0dd5fb3d978",
+    "visual_results_reproduced": "7e5eb0ee379683365d7853350125692de90bc0561ae530cd58acdf36c6a3da3c"
+  },
+  "statuses": {
+    "assembly": "CLOSED",
+    "bounds": "CLOSED",
+    "continuity": "CLOSED",
+    "deterioration": "HOLD",
+    "layers": "CLOSED",
+    "lineage": "CLOSED",
+    "measure": "CLOSED",
+    "review": "HOLD",
+    "world": "CLOSED"
+  }
+}
