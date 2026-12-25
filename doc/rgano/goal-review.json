@@ -1,0 +1,65 @@
+{
+  "scope": "RGANO 02.3, opt-in display-only construction geometry; local fictional game rendering",
+  "attribution": "RGANO visual geometry integration by sustilliano (joey@planekey.dev); original Warzone 2100 authors and license retained.",
+  "upstream_commit": "96ce8bf73a90498895b4fa6c2b98eb76a6852cfb",
+  "review_date": "2026-12-24",
+  "source_archive_sha256": "2b8e90c0555d09cd08b8288245f75907d043c8193e7b7ed75b5a6aaf81b57ba5",
+  "independent_source_pins": {
+    "total": 37,
+    "matched": 37,
+    "packaged": 26,
+    "upstream": 11
+  },
+  "checks": {
+    "archive_integrity": true,
+    "all_manifest_files_match": true,
+    "offline_verifier_reproduced_results_byte_for_byte": true,
+    "state_log_pairs_identical": true,
+    "finished_site_rgb_exact": true,
+    "native_runtime_rerun_by_reviewer": false,
+    "full_combined_performance_verified": false
+  },
+  "decisions": {
+    "lineage": {
+      "status": "CLOSED",
+      "basis": "All 37 current source pins matched independently (26 packaged, 11 official upstream at pinned commit). WZDesk 0.3, RGANO 01 and RGANO 02.1 archive identities match recorded SHA-256; earlier render proof viewed and planner matches 0.3 byte for byte."
+    },
+    "world": {
+      "status": "CLOSED",
+      "basis": "Prior 02.1 recorded World and Relief opt-in game frames on fresh OpenGL profile. Independently viewed the captured stock/world/relief wall frames and verified three identical tour-state logs. Scope is functional shader application, not an aesthetic win or every asset."
+    },
+    "assembly": {
+      "status": "CLOSED",
+      "basis": "02.3 uses the actual model progress and a shared visual forming-edge/beam path. Verified source pins, display-only patch, stored local observations and multiple in-game images; earlier shader study is not counted as actual geometry."
+    },
+    "continuity": {
+      "status": "CLOSED",
+      "basis": "02.1 relief changes 35,973 cliff and 2,237 wall-region pixels at RGB threshold 4, return camera crop is byte-identical; three state streams identical. Existing terrain/mesh simulation is untouched in this scoped comparison. Full shader performance remains held separately."
+    },
+    "layers": {
+      "status": "CLOSED",
+      "basis": "Two dissimilar ordinary models, generator (80 source triangles) and research lab (38) use one cached 16-layer renderer. Inspected native cut and UV path; offline replay matches packaged results, 981 recorded paired beam frames, two completed 266x224 site RGB crops byte-identical to stock and both state traces byte-identical. Scope limited to two whitelisted buildings and verified fallback path; new arbitrary assets, Mac GPU, visual occlusion and hardware remain follow-on."
+    },
+    "bounds": {
+      "status": "CLOSED",
+      "basis": "Reviewed actual same-camera site regions and earlier world-anchored terrain comparison; completed site crops exactly equal stock. Native patch is display3d.cpp only; original terrain, model source and simulation are not edited. Retain known original wall overhang, visibility of beam behind rising walls, and untested maps/asset bounds as explicit limitations. No gameplay qualification."
+    },
+    "measure": {
+      "status": "HOLD",
+      "basis": "Standalone layer pairs meet 15% warm median budget (+4.07% generator, +3.00% lab; 120 samples per mode) and earlier light terrain separate +5.40%; independently replayed evidence. Full relief 02.1 remains +22.84% and combined +21.71%; current lighter terrain plus 02.3 layers not timed jointly. Keep broader measure gate open pending matched combined configuration below threshold and replicate; real Mac/GPU results absent."
+    },
+    "review": {
+      "status": "HOLD",
+      "basis": "Depends on measure and bounds; measure remains held. Scope-specific independent operator review is recorded here, but full product/release review, actual hardware/Mac, wider asset coverage and driver/combined performance qualification are not complete."
+    },
+    "deterioration": {
+      "status": "HOLD",
+      "basis": "Future cosmetic-only condition-driven visual lifecycle explicitly present in roadmap, no implementation/evidence. No change to simulated damage rules, other gameplay, or real-world systems."
+    }
+  },
+  "public_branch_source_sha256": {
+    "src/display3d.cpp": "513c2cdf97d6e1f84baaee91486aa8e21c603f0d1f8254aaa2f8bee4f560660f",
+    "src/rgano_layers.h": "d6cb3bf68b8b6a5280ebb58b9f3e19f9db3bf2f3901be9995967178ec15fa248",
+    "src/rgano_cap.h": "118b670aa0464ec6c2d707e35e323e2d703eca5d038112f7abd2dd12c05fa39d"
+  }
+}

@@ -1,0 +1,699 @@
+{
+  "footprintXYXYExclusive": [
+    444,
+    326,
+    710,
+    550
+  ],
+  "generator": {
+    "frames": {
+      "complete": {
+        "changedFramePixels": 1820,
+        "changedSitePixels": 0,
+        "changedWidePixels": 0,
+        "layersGameMs": [
+          67902,
+          67902
+        ],
+        "siteRGBSha256": "a11229abc8fc56844a2e57c19cc4f6a4c836387a5271058f5507e6afc757fc35",
+        "stockGameMs": [
+          67902,
+          67902
+        ]
+      },
+      "early": {
+        "changedFramePixels": 16310,
+        "changedSitePixels": 12697,
+        "changedWidePixels": 12697,
+        "layersGameMs": [
+          18002,
+          18202
+        ],
+        "stockGameMs": [
+          18002,
+          18102
+        ]
+      },
+      "late": {
+        "changedFramePixels": 15481,
+        "changedSitePixels": 12416,
+        "changedWidePixels": 12416,
+        "layersGameMs": [
+          38002,
+          38302
+        ],
+        "stockGameMs": [
+          38002,
+          38502
+        ]
+      },
+      "middle": {
+        "changedFramePixels": 13236,
+        "changedSitePixels": 10679,
+        "changedWidePixels": 10679,
+        "layersGameMs": [
+          30102,
+          30602
+        ],
+        "stockGameMs": [
+          30302,
+          30702
+        ]
+      },
+      "quarter": {
+        "changedFramePixels": 16823,
+        "changedSitePixels": 13246,
+        "changedWidePixels": 13246,
+        "layersGameMs": [
+          24002,
+          24202
+        ],
+        "stockGameMs": [
+          24002,
+          24202
+        ]
+      },
+      "top": {
+        "changedFramePixels": 14713,
+        "changedSitePixels": 12464,
+        "changedWidePixels": 12464,
+        "layersGameMs": [
+          57202,
+          57702
+        ],
+        "stockGameMs": [
+          57102,
+          57402
+        ]
+      },
+      "upper": {
+        "changedFramePixels": 15588,
+        "changedSitePixels": 12843,
+        "changedWidePixels": 12843,
+        "layersGameMs": [
+          48002,
+          48302
+        ],
+        "stockGameMs": [
+          48002,
+          48202
+        ]
+      }
+    },
+    "matchedState": {
+      "completed": [
+        62902,
+        12,
+        78,
+        100,
+        2694
+      ],
+      "found": [
+        13002,
+        12,
+        78,
+        0,
+        10
+      ],
+      "gameSeconds": 49.9,
+      "order": [
+        6502,
+        11,
+        84,
+        12,
+        78,
+        50,
+        2524
+      ],
+      "price": 50,
+      "samples": 614,
+      "sha256": "c77c95c832b9035b1b9b627f2d080ecef8da9e1c46d2f15cc782e90d7bd1bf05"
+    },
+    "native": {
+      "asset": "blpower0.pie",
+      "bands": [
+        {
+          "finishedTriangles": 0,
+          "high": 10.875,
+          "low": 0.0,
+          "strokes": 80
+        },
+        {
+          "finishedTriangles": 78,
+          "high": 21.75,
+          "low": 10.875,
+          "strokes": 84
+        },
+        {
+          "finishedTriangles": 78,
+          "high": 32.625,
+          "low": 21.75,
+          "strokes": 52
+        },
+        {
+          "finishedTriangles": 74,
+          "high": 43.5,
+          "low": 32.625,
+          "strokes": 22
+        },
+        {
+          "finishedTriangles": 62,
+          "high": 54.375,
+          "low": 43.5,
+          "strokes": 22
+        },
+        {
+          "finishedTriangles": 62,
+          "high": 65.1,
+          "low": 54.375,
+          "strokes": 6
+        },
+        {
+          "finishedTriangles": 88,
+          "high": 76.125,
+          "low": 65.1,
+          "strokes": 6
+        },
+        {
+          "finishedTriangles": 88,
+          "high": 87.0,
+          "low": 76.125,
+          "strokes": 6
+        },
+        {
+          "finishedTriangles": 88,
+          "high": 97.875,
+          "low": 87.0,
+          "strokes": 6
+        },
+        {
+          "finishedTriangles": 88,
+          "high": 108.75,
+          "low": 97.875,
+          "strokes": 4
+        },
+        {
+          "finishedTriangles": 88,
+          "high": 119.625,
+          "low": 108.75,
+          "strokes": 4
+        },
+        {
+          "finishedTriangles": 88,
+          "high": 130.5,
+          "low": 119.625,
+          "strokes": 4
+        },
+        {
+          "finishedTriangles": 88,
+          "high": 141.375,
+          "low": 130.5,
+          "strokes": 4
+        },
+        {
+          "finishedTriangles": 88,
+          "high": 152.25,
+          "low": 141.375,
+          "strokes": 4
+        },
+        {
+          "finishedTriangles": 88,
+          "high": 163.125,
+          "low": 152.25,
+          "strokes": 4
+        },
+        {
+          "finishedTriangles": 88,
+          "high": 174.0,
+          "low": 163.125,
+          "strokes": 2
+        }
+      ],
+      "baseY": 27.0,
+      "cacheEvents": 1,
+      "coldCacheUs": 593.42,
+      "distinctTips": 436,
+      "maxContactErrorGameUnits": 0.0004964,
+      "pairedLayersAndBeamFrames": 474,
+      "points": 81,
+      "rgano": {
+        "cells": 636,
+        "cellsPerBand": [
+          144,
+          120,
+          108,
+          120,
+          120,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "faces": 744,
+        "referenceVertices": 4464,
+        "regions": 93,
+        "sha256": "80c739478569591af881a01aec4cd240bbbdcaebcf29c47e655391b3eab912ac"
+      },
+      "triangles": 80
+    },
+    "timingStates": [
+      {
+        "completed": [
+          62902,
+          12,
+          78,
+          100,
+          2694
+        ],
+        "found": [
+          13002,
+          12,
+          78,
+          0,
+          10
+        ],
+        "gameSeconds": 49.9,
+        "order": [
+          6502,
+          11,
+          84,
+          12,
+          78,
+          50,
+          2524
+        ],
+        "price": 50,
+        "samples": 614,
+        "sha256": "e79110f374898f9e326d39e77bf1568ca3d6def8d83bdaa68afdd1ffdc616ce6"
+      },
+      {
+        "completed": [
+          62902,
+          12,
+          78,
+          100,
+          2694
+        ],
+        "found": [
+          13002,
+          12,
+          78,
+          0,
+          10
+        ],
+        "gameSeconds": 49.9,
+        "order": [
+          6502,
+          11,
+          84,
+          12,
+          78,
+          50,
+          2524
+        ],
+        "price": 50,
+        "samples": 614,
+        "sha256": "e79110f374898f9e326d39e77bf1568ca3d6def8d83bdaa68afdd1ffdc616ce6"
+      }
+    ],
+    "timingStatesIdentical": true,
+    "warm": {
+      "layers": {
+        "meanMs": 95.695,
+        "medianMs": 91.271,
+        "n": 120,
+        "p95Ms": 119.744
+      },
+      "medianChangePercent": 4.07,
+      "stock": {
+        "meanMs": 89.428,
+        "medianMs": 87.703,
+        "n": 120,
+        "p95Ms": 105.762
+      }
+    }
+  },
+  "lab": {
+    "frames": {
+      "complete": {
+        "changedFramePixels": 2034,
+        "changedSitePixels": 0,
+        "changedWidePixels": 1,
+        "layersGameMs": [
+          67902,
+          67902
+        ],
+        "siteRGBSha256": "f43d586e0a0e2ae0a1548fb397769ac400324a9d0bd3359ce693916dbd723656",
+        "stockGameMs": [
+          67902,
+          67902
+        ]
+      },
+      "early": {
+        "changedFramePixels": 15146,
+        "changedSitePixels": 12389,
+        "changedWidePixels": 12389,
+        "layersGameMs": [
+          18002,
+          18202
+        ],
+        "stockGameMs": [
+          18002,
+          18302
+        ]
+      },
+      "late": {
+        "changedFramePixels": 16819,
+        "changedSitePixels": 14307,
+        "changedWidePixels": 14307,
+        "layersGameMs": [
+          38002,
+          38302
+        ],
+        "stockGameMs": [
+          38002,
+          38402
+        ]
+      },
+      "middle": {
+        "changedFramePixels": 18996,
+        "changedSitePixels": 15443,
+        "changedWidePixels": 15443,
+        "layersGameMs": [
+          30002,
+          30202
+        ],
+        "stockGameMs": [
+          30002,
+          30302
+        ]
+      },
+      "quarter": {
+        "changedFramePixels": 17018,
+        "changedSitePixels": 13714,
+        "changedWidePixels": 13714,
+        "layersGameMs": [
+          24002,
+          24202
+        ],
+        "stockGameMs": [
+          24002,
+          24402
+        ]
+      },
+      "top": {
+        "changedFramePixels": 19486,
+        "changedSitePixels": 16510,
+        "changedWidePixels": 16510,
+        "layersGameMs": [
+          57002,
+          57302
+        ],
+        "stockGameMs": [
+          57002,
+          57302
+        ]
+      },
+      "upper": {
+        "changedFramePixels": 21079,
+        "changedSitePixels": 17421,
+        "changedWidePixels": 17421,
+        "layersGameMs": [
+          48002,
+          48302
+        ],
+        "stockGameMs": [
+          48002,
+          48202
+        ]
+      }
+    },
+    "matchedState": {
+      "completed": [
+        62902,
+        12,
+        78,
+        100,
+        2644
+      ],
+      "found": [
+        13002,
+        12,
+        78,
+        0,
+        10
+      ],
+      "gameSeconds": 49.9,
+      "order": [
+        6502,
+        11,
+        84,
+        12,
+        78,
+        100,
+        2524
+      ],
+      "price": 100,
+      "samples": 614,
+      "sha256": "032849a7d6362f514bcb75f4e302ce4f0b041d89a5cb80070833c687c37b5539"
+    },
+    "native": {
+      "asset": "blresch0.pie",
+      "bands": [
+        {
+          "finishedTriangles": 0,
+          "high": 6.0,
+          "low": 0.0,
+          "strokes": 28
+        },
+        {
+          "finishedTriangles": 30,
+          "high": 12.0,
+          "low": 6.0,
+          "strokes": 28
+        },
+        {
+          "finishedTriangles": 30,
+          "high": 18.0,
+          "low": 12.0,
+          "strokes": 28
+        },
+        {
+          "finishedTriangles": 30,
+          "high": 24.0,
+          "low": 18.0,
+          "strokes": 28
+        },
+        {
+          "finishedTriangles": 30,
+          "high": 30.0,
+          "low": 24.0,
+          "strokes": 28
+        },
+        {
+          "finishedTriangles": 30,
+          "high": 36.0,
+          "low": 30.0,
+          "strokes": 28
+        },
+        {
+          "finishedTriangles": 30,
+          "high": 42.0,
+          "low": 36.0,
+          "strokes": 28
+        },
+        {
+          "finishedTriangles": 30,
+          "high": 48.0,
+          "low": 42.0,
+          "strokes": 28
+        },
+        {
+          "finishedTriangles": 30,
+          "high": 52.0,
+          "low": 48.0,
+          "strokes": 28
+        },
+        {
+          "finishedTriangles": 28,
+          "high": 60.0,
+          "low": 52.0,
+          "strokes": 10
+        },
+        {
+          "finishedTriangles": 40,
+          "high": 66.0,
+          "low": 60.0,
+          "strokes": 11
+        },
+        {
+          "finishedTriangles": 40,
+          "high": 72.0,
+          "low": 66.0,
+          "strokes": 11
+        },
+        {
+          "finishedTriangles": 40,
+          "high": 78.0,
+          "low": 72.0,
+          "strokes": 11
+        },
+        {
+          "finishedTriangles": 40,
+          "high": 84.0,
+          "low": 78.0,
+          "strokes": 11
+        },
+        {
+          "finishedTriangles": 40,
+          "high": 90.0,
+          "low": 84.0,
+          "strokes": 11
+        },
+        {
+          "finishedTriangles": 40,
+          "high": 96.0,
+          "low": 90.0,
+          "strokes": 11
+        }
+      ],
+      "baseY": 27.0,
+      "cacheEvents": 1,
+      "coldCacheUs": 242.97,
+      "distinctTips": 460,
+      "maxContactErrorGameUnits": 0.0004949,
+      "pairedLayersAndBeamFrames": 507,
+      "points": 24,
+      "rgano": {
+        "cells": 1366,
+        "cellsPerBand": [
+          143,
+          143,
+          144,
+          138,
+          144,
+          144,
+          144,
+          144,
+          144,
+          10,
+          10,
+          10,
+          12,
+          12,
+          12,
+          12
+        ],
+        "faces": 994,
+        "referenceVertices": 5964,
+        "regions": 114,
+        "sha256": "4fabb69e5b84857a8cf03800525569696d8541db37efd00ab9aaf84fd9e7c348"
+      },
+      "triangles": 38
+    },
+    "timingStates": [
+      {
+        "completed": [
+          62902,
+          12,
+          78,
+          100,
+          2644
+        ],
+        "found": [
+          13002,
+          12,
+          78,
+          0,
+          10
+        ],
+        "gameSeconds": 49.9,
+        "order": [
+          6502,
+          11,
+          84,
+          12,
+          78,
+          100,
+          2524
+        ],
+        "price": 100,
+        "samples": 614,
+        "sha256": "f68fe9446548602f74deef22e2b329793785137a4b6682a14f6c0319f6f053a4"
+      },
+      {
+        "completed": [
+          62902,
+          12,
+          78,
+          100,
+          2644
+        ],
+        "found": [
+          13002,
+          12,
+          78,
+          0,
+          10
+        ],
+        "gameSeconds": 49.9,
+        "order": [
+          6502,
+          11,
+          84,
+          12,
+          78,
+          100,
+          2524
+        ],
+        "price": 100,
+        "samples": 614,
+        "sha256": "f68fe9446548602f74deef22e2b329793785137a4b6682a14f6c0319f6f053a4"
+      }
+    ],
+    "timingStatesIdentical": true,
+    "warm": {
+      "layers": {
+        "meanMs": 116.413,
+        "medianMs": 113.513,
+        "n": 120,
+        "p95Ms": 161.334
+      },
+      "medianChangePercent": 3.0,
+      "stock": {
+        "meanMs": 114.387,
+        "medianMs": 110.208,
+        "n": 120,
+        "p95Ms": 150.413
+      }
+    }
+  },
+  "warmPooled": {
+    "layers": {
+      "meanMs": 106.054,
+      "medianMs": 99.246,
+      "n": 240,
+      "p95Ms": 143.903
+    },
+    "medianChangePercent": 2.41,
+    "stock": {
+      "meanMs": 101.908,
+      "medianMs": 96.912,
+      "n": 240,
+      "p95Ms": 136.448
+    }
+  },
+  "wideXYXYExclusive": [
+    444,
+    215,
+    710,
+    550
+  ]
+}

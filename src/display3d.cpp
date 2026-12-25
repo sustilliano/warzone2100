@@ -983,6 +983,8 @@ static void setupConnectionStatusForm()
 	}
 }
 
+#include "rgano_layers.h"
+
 /// Render the 3D world
 void draw3DScene()
 {
@@ -991,6 +993,7 @@ void draw3DScene()
 
 	/* What frame number are we on? */
 	currentGameFrame = frameGetFrameNumber();
+	wz_layers::resetFrame();
 
 	// Tell shader system what the time is
 	pie_SetShaderTime(graphicsTime);
@@ -1536,6 +1539,7 @@ static void drawTiles(iView *player, LightingData& lightData, LightMap& lightmap
 		WZ_PROFILE_SCOPE(pie_DrawAllMeshes);
 		pie_DrawAllMeshes(currentGameFrame, perspectiveMatrix, viewMatrix, shadowCascadesInfo, false);
 	}
+	if (wz_layers::enabled()) wz_layers::caps(viewMatrix);
 	wzPerfEnd(PERF_MODELS);
 
 	if (!gamePaused())
@@ -1624,6 +1628,7 @@ bool init3DView()
 
 void shutdown3DView()
 {
+	wz_layers::shutdown();
 	txtLevelName = WzText();
 	txtDebugStatus = WzText();
 	txtCurrentTime = WzText();
@@ -2948,7 +2953,10 @@ void renderStructure(STRUCTURE *psStructure, const glm::mat4 &viewMatrix, const 
 		}
 		if (strImd)
 		{
-			pie_Draw3DShape(strImd, 0, colour, buildingBrightness, pie_HEIGHT_SCALED | pie_SHADOW, static_cast<int>(structHeightScale(psStructure) * pie_RAISE_SCALE), modelMatrix, viewMatrix);
+			if (bHitByElectronic || !wz_layers::draw(psStructure, strImd, colour, buildingBrightness, modelMatrix, viewMatrix))
+			{
+				pie_Draw3DShape(strImd, 0, colour, buildingBrightness, pie_HEIGHT_SCALED | pie_SHADOW, static_cast<int>(structHeightScale(psStructure) * pie_RAISE_SCALE), modelMatrix, viewMatrix);
+			}
 		}
 		setScreenDispWithPerspective(&psStructure->sDisplay, perspectiveViewMatrix * modelMatrix);
 		return;
@@ -4531,9 +4539,11 @@ static void addConstructionLine(DROID *psDroid, STRUCTURE *psStructure, const gl
 		pt2 = mix(pointC + shift, pt1, psStructure->currentBuildPts*.1f);
 	}
 
+	// Use the original truck origin, triangle renderer, colour and RNG call.
+	const bool forming = wz_layers::contact(psDroid, psStructure, pt1, pt2, each);
 	if (rand() % 250u < deltaGraphicsTime)
 	{
-		effectSetSize(30);
+		effectSetSize(forming ? 6 : 30);
 		addEffect(&each, EFFECT_EXPLOSION, EXPLOSION_TYPE_SPECIFIED, true, getDisplayImdFromIndex(MI_PLASMA), 0);
 	}
 
