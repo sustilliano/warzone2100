@@ -36,6 +36,7 @@
 
 #include <array>
 #include <cstdint>
+#include <vector>
 
 #include <glm/mat4x4.hpp>
 #include <glm/vec3.hpp>
@@ -61,6 +62,16 @@ void pie_ResetInGame3DFrameContextForFrame();
 bool pie_IsInGame3DFrameContextReady();
 
 void display3d_recordSceneOverlays(const gfx_api::RenderPassContext& passCtx);
+
+// RGANO layer caps (opt-in, WZ_RGANO_LAYERS_023): state lives in
+// display3d.cpp; recordScenePass records caps through this wrapper after
+// opaque mesh drawing, before the construction beams.
+void display3d_recordRganoCaps(const glm::mat4& perspectiveMatrix, const glm::mat4& viewMatrix);
+void display3d_declareRganoCapPipeline(std::vector<gfx_api::PipelinePrewarmFn>& out);
+// True when transparents fuse into ScenePass (no post-effect pass between
+// opaque scene and transparents). RGANO caps are only verified in this mode;
+// in split mode the layer path refuses and stock rendering is kept.
+bool display3d_sceneTransparentsFused();
 void display3d_recordSceneDebugOverlays(const gfx_api::RenderPassContext& passCtx);
 
 void registerInGame3DRecordFuncs(gfx_api::RecordFuncTable& table);

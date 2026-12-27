@@ -1155,6 +1155,27 @@ static void setupConnectionStatusForm()
 	}
 }
 
+#include "rgano_layers.h"
+
+// RGANO cap recording entry point for the render graph. The jobs and cached
+// models live in this translation unit (rgano_layers.h); recordScenePass
+// calls this after opaque mesh drawing and before the construction beams.
+void display3d_recordRganoCaps(const glm::mat4& perspectiveMatrix, const glm::mat4& viewMatrix)
+{
+	if (wz_layers::enabled())
+	{
+		wz_layers::caps(perspectiveMatrix, viewMatrix);
+	}
+}
+
+void display3d_declareRganoCapPipeline(std::vector<gfx_api::PipelinePrewarmFn>& out)
+{
+	if (wz_layers::enabled())
+	{
+		out.push_back(&gfx_api::RgLayerPipeline::prewarm);
+	}
+}
+
 /// Render the 3D world
 void draw3DScene()
 {
@@ -1165,6 +1186,7 @@ void draw3DScene()
 
 	/* What frame number are we on? */
 	currentGameFrame = frameGetFrameNumber();
+	wz_layers::resetFrame();
 
 	// Tell shader system what the time is
 	pie_SetShaderTime(graphicsTime);
@@ -1594,6 +1616,11 @@ static void drawTiles(iView *player, LightingData& lightData, LightMap& lightmap
 /// Initialise the fog, skybox and some other stuff
 bool init3DView()
 {
+	// Drop any cached RGANO models from a previous level: their source
+	// display-model pointers may no longer be valid after a level/tileset
+	// change. GPU context is live here, so retiring the skins is safe.
+	wz_layers::shutdown();
+
 	setTheSun(getDefaultSunPosition());
 
 	/* There are no drag boxes */
@@ -1658,6 +1685,7 @@ bool init3DView()
 
 void shutdown3DView()
 {
+	wz_layers::clearJobs();
 	txtLevelName = WzText();
 	txtDebugStatus = WzText();
 	txtCurrentTime = WzText();
@@ -1685,6 +1713,8 @@ void shutdown3DView_FullReset()
 	// Only call "reset" (which also resets BatchedMultiRectRenderer and actually frees GPU buffers)
 	// in this function, which is called from stageTwoShutdown (as opposed to stageThreeShutdown, which is called from levReleaseMissionData)...
 	batchedObjectStatusRenderer.reset();
+
+	wz_layers::shutdown();
 
 	ssao::shutdown();
 	ssr::shutdown();
@@ -3128,7 +3158,10 @@ void renderStructure(STRUCTURE *psStructure, const glm::mat4 &viewMatrix, const 
 		}
 		if (strImd)
 		{
-			pie_Draw3DShape(strImd, 0, colour, buildingBrightness, pie_HEIGHT_SCALED | pie_SHADOW, static_cast<int>(structHeightScale(psStructure) * pie_RAISE_SCALE), modelMatrix, viewMatrix);
+			if (bHitByElectronic || !display3d_sceneTransparentsFused() || !wz_layers::draw(psStructure, strImd, colour, buildingBrightness, modelMatrix, viewMatrix))
+			{
+				pie_Draw3DShape(strImd, 0, colour, buildingBrightness, pie_HEIGHT_SCALED | pie_SHADOW, static_cast<int>(structHeightScale(psStructure) * pie_RAISE_SCALE), modelMatrix, viewMatrix);
+			}
 		}
 		setScreenDispWithPerspective(&psStructure->sDisplay, perspectiveViewMatrix * modelMatrix);
 		return;
@@ -4799,9 +4832,11 @@ static void addConstructionLine(DROID *psDroid, STRUCTURE *psStructure, const gl
 		pt2 = mix(pointC + shift, pt1, psStructure->currentBuildPts*.1f);
 	}
 
+	// Use the original truck origin, triangle renderer, colour and RNG call.
+	const bool forming = wz_layers::contact(psDroid, psStructure, pt1, pt2, each);
 	if (rand() % 250u < deltaGraphicsTime)
 	{
-		effectSetSize(30);
+		effectSetSize(forming ? 6 : 30);
 		addEffect(&each, EFFECT_EXPLOSION, EXPLOSION_TYPE_SPECIFIED, true, getDisplayImdFromIndex(MI_PLASMA), 0);
 	}
 

@@ -127,6 +127,11 @@ static gfx_api::SceneLightingInputs sceneLightingInputsFromPass(const gfx_api::R
 	return lighting;
 }
 
+bool display3d_sceneTransparentsFused()
+{
+	return !pie_GetCachedFrameRenderGraph().blueprintContainsPass(gfx_api::PassId::SceneTransparent);
+}
+
 static void recordScenePass(const gfx_api::RenderPassContext& passCtx)
 {
 	if (!pie_IsInGame3DFrameContextReady())
@@ -156,8 +161,7 @@ static void recordScenePass(const gfx_api::RenderPassContext& passCtx)
 	// When no post-effect is enabled, the blueprint emits no SceneTransparent pass and the transparents fuse back into this pass
 	// (pre-separation behavior: no prepass cost, one pass roundtrip, and scene MSAA covers the transparents).
 	// Key off the executing blueprint, so record and blueprint cannot disagree.
-	const bool fusedTransparents =
-		!pie_GetCachedFrameRenderGraph().blueprintContainsPass(gfx_api::PassId::SceneTransparent);
+	const bool fusedTransparents = display3d_sceneTransparentsFused();
 
 	wzPerfBegin(PERF_MODELS, "3D scene - models");
 	{
@@ -170,6 +174,11 @@ static void recordScenePass(const gfx_api::RenderPassContext& passCtx)
 			fusedTransparents ? MeshFogMode::ForwardDistance : MeshFogMode::Disabled);
 	}
 	wzPerfEnd(PERF_MODELS);
+
+	// RGANO forming-layer caps: opaque, depth-writing, after the meshes and
+	// before the construction beams. Jobs are only queued in fused mode
+	// (see renderStructure), so this is a no-op in split mode.
+	display3d_recordRganoCaps(fc.perspectiveMatrix, fc.viewMatrix);
 
 	if (fusedTransparents && !gamePaused())
 	{
@@ -334,6 +343,7 @@ void registerInGame3DPassPipelines(gfx_api::PassPipelineTable& table)
 		if (fusedTransparents)
 		{
 			out.push_back(&gfx_api::TransColouredTrianglePSO::prewarm);
+			display3d_declareRganoCapPipeline(out);
 		}
 	});
 	table.set(gfx_api::PassId::SceneTransparent, [](const Context&, Out& out) {
